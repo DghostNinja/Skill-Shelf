@@ -1,12 +1,12 @@
 ---
 name: Flutter Mobile Static Analysis
 slug: flutter-mobile-static-analysis
-description: Authorized, evidence-first static analysis of Flutter/Dart mobile apps using Blutter decompilation or a raw libapp.so.
+description: Authorized, evidence-first static analysis of Flutter/Dart mobile apps using Blutter decompilation — with impact/severity verification before any finding is filed.
 category: Security
-version: 1.0.0
-date: 2026-08-15
-tags: [flutter, dart, mobile, static-analysis, reverse-engineering]
-related: [mobile-hacking, android-pentesting]
+version: 1.1.0
+date: 2026-11-26
+tags: [flutter, dart, mobile, static-analysis, reverse-engineering, triage]
+related: [mobile-hacking, android-pentesting, finding-triage]
 ---
 # Flutter Mobile Static Analysis
 
@@ -57,6 +57,18 @@ This is the core discipline of this skill — see `flutter-mobile-static-analysi
 
 See `flutter-mobile-static-analysis-references/false-positive-patterns.md`. Long hex blobs, legacy-crypto-algorithm strings, and enum member names get mistaken for vulnerabilities constantly in this kind of analysis. Ruling something out and saying so explicitly is as valuable as finding something real — it's what separates a credible report from an alarmist keyword-grep dump.
 
+**Then run the standard `finding-triage` gate** on every remaining candidate:
+1. Design vs bug?
+2. Concrete attacker action (not "could be bad")?
+3. Still real after mitigations / unreachable call chain?
+4. Would a triager accept it?
+5. Minimal evidence (ASM or traced call path, not paraphrase)?
+
+Fail → **dropped — do not re-file** with one-line reason.
+Pass → write **impact** (plain language) and **severity** from demonstrated
+reachability only — never from a string match alone. Speculative findings stay
+out of the report or are labeled unconfirmed with what would close them.
+
 ## Step 6: Checkpoint with the tester as you go — don't guess, and don't go silent
 
 Some things a compiled binary genuinely cannot answer on its own: which build this actually is, what a developer says about a design decision, whether a given endpoint is internet-reachable, whether dynamic testing already confirmed or contradicted something. When you hit one of these, **stop and ask a specific, scoped question** — not a vague "let me know if you have questions" at the very end. Good checkpoint questions name the exact artifact or fact needed (a specific file, a specific yes/no about the build, a specific thing to ask the developer) rather than asking the tester to re-explain context you could pin down yourself with one more grep.
@@ -78,6 +90,7 @@ See `flutter-mobile-static-analysis-references/report-template.md`: a findings s
 ## Core principles
 
 - **The goal is a confirmed static analysis, not a first pass.** Keep working the checklist until every category has a real disposition. This is the single instruction most worth re-reading if a session starts to wrap up early.
+- **Gate every finding.** Impact + severity only after `finding-triage` verification — agents must prove the sink, not the keyword.
 - **Raw evidence beats paraphrase, always.** Treat any reconstructed pseudocode — yours included — as a hypothesis to verify, not a fact to cite.
 - **A build's flavor changes everything.** Confirm which build you're looking at before finalizing severity, not after.
 - **Honesty about corrections builds credibility.** A report that shows what was investigated and ruled out, with why, reads as more rigorous than one that only lists alarming findings.

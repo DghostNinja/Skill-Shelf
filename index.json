@@ -4,31 +4,35 @@
     {
       "name": "Application Security Review",
       "slug": "appsec",
-      "description": "Structured review of web applications for security flaws.",
+      "description": "Structured review of web applications for security flaws with a hard false-positive gate and evidence standards.",
       "category": "Security",
       "topic": "appsec",
       "path": "skills/appsec/appsec.md",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "tags": [
         "appsec",
         "owasp",
         "review",
-        "web"
+        "web",
+        "triage",
+        "validation"
       ],
-      "date": "2026-07-18",
+      "date": "2026-11-26",
       "related": [
         "web-pentesting",
+        "finding-triage",
+        "vulnerability-report-writer",
         "android-pentesting"
       ]
     },
     {
       "name": "SAST & CI Security Scanning",
       "slug": "sast-ci-scanning",
-      "description": "Build a CI security pipeline — Semgrep (incl. custom taint rules), Gitleaks, Trivy, and Checkov, with severity mapping and reports.",
+      "description": "Build a CI security pipeline — Semgrep (incl. custom taint rules), Gitleaks, Trivy, and Checkov — with severity mapping, triage, and reports.",
       "category": "Security",
       "topic": "appsec",
       "path": "skills/appsec/sast-ci-scanning.md",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "tags": [
         "ci",
         "sast",
@@ -36,34 +40,38 @@
         "gitleaks",
         "trivy",
         "checkov",
-        "devsecops"
+        "devsecops",
+        "triage"
       ],
-      "date": "2026-08-20",
+      "date": "2026-11-26",
       "related": [
         "secure-code-review",
-        "bug-bounty-recon"
+        "bug-bounty-recon",
+        "finding-triage"
       ]
     },
     {
       "name": "Secure Code Review",
       "slug": "secure-code-review",
-      "description": "Remediation-focused review patterns for Python web apps — SQLi, path traversal, RCE, XXE, and XSS with concrete fixes.",
+      "description": "Remediation-focused review patterns for Python web apps — SQLi, path traversal, RCE, XXE, and XSS with concrete fixes and FP verification.",
       "category": "Security",
       "topic": "appsec",
       "path": "skills/appsec/secure-code-review.md",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "tags": [
         "code-review",
         "sast",
         "remediation",
         "python",
-        "owasp"
+        "owasp",
+        "triage"
       ],
-      "date": "2026-08-20",
+      "date": "2026-11-26",
       "related": [
         "sast-ci-scanning",
         "web-pentesting",
-        "api-security-testing"
+        "api-security-testing",
+        "finding-triage"
       ]
     },
     {
@@ -104,82 +112,119 @@
     {
       "name": "Android Pentesting",
       "slug": "android-pentesting",
-      "description": "End-to-end methodology for Android security research.",
+      "description": "End-to-end methodology for Android security research with a mandatory false-positive gate before any finding is filed.",
       "category": "Security",
       "topic": "mobile",
       "path": "skills/mobile/android-pentesting.md",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "tags": [
         "android",
         "mobile",
         "pentest",
-        "reverse-engineering"
+        "reverse-engineering",
+        "triage"
       ],
-      "date": "2026-08-01",
+      "date": "2026-11-26",
       "related": [
         "web-pentesting",
-        "appsec"
+        "appsec",
+        "finding-triage",
+        "mobile-hacking"
       ]
     },
     {
       "name": "Flutter Mobile Static Analysis",
       "slug": "flutter-mobile-static-analysis",
-      "description": "Authorized, evidence-first static analysis of Flutter/Dart mobile apps using Blutter decompilation or a raw libapp.so.",
+      "description": "Authorized, evidence-first static analysis of Flutter/Dart mobile apps using Blutter decompilation — with impact/severity verification before any finding is filed.",
       "category": "Security",
       "topic": "mobile",
       "path": "skills/mobile/flutter-mobile-static-analysis.md",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "tags": [
         "flutter",
         "dart",
         "mobile",
         "static-analysis",
-        "reverse-engineering"
+        "reverse-engineering",
+        "triage"
       ],
-      "date": "2026-08-15",
+      "date": "2026-11-26",
       "related": [
         "mobile-hacking",
-        "android-pentesting"
+        "android-pentesting",
+        "finding-triage"
       ]
     },
     {
       "name": "Mobile Hacking Reference (Android)",
       "slug": "mobile-hacking",
-      "description": "Field-tested playbook for analyzing and attacking Android apps, from recon to reporting.",
+      "description": "Field-tested playbook for analyzing and attacking Android apps, from recon to reporting, with FP verification before findings are filed.",
       "category": "Security",
       "topic": "mobile",
       "path": "skills/mobile/mobile-hacking.md",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "tags": [
         "android",
         "mobile",
         "reverse-engineering",
         "pentest",
-        "frida"
+        "frida",
+        "triage"
       ],
-      "date": "2026-08-18",
+      "date": "2026-11-26",
       "related": [
         "android-pentesting",
         "flutter-mobile-static-analysis",
-        "vulnerability-report-writer"
+        "vulnerability-report-writer",
+        "finding-triage"
+      ]
+    },
+    {
+      "name": "Finding Triage & False-Positive Gate",
+      "slug": "finding-triage",
+      "description": "Mandatory gate for every bug-bounty and security skill — verify impact, set severity honestly, log what you dropped.",
+      "category": "Reporting",
+      "topic": "reporting",
+      "path": "skills/reporting/finding-triage.md",
+      "version": "1.1.0",
+      "tags": [
+        "triage",
+        "false-positive",
+        "severity",
+        "evidence",
+        "reporting",
+        "validation",
+        "bug-bounty"
+      ],
+      "date": "2026-11-26",
+      "related": [
+        "vulnerability-report-writer",
+        "web-pentesting",
+        "appsec",
+        "bug-bounty-recon",
+        "mobile-hacking",
+        "secure-code-review",
+        "sast-ci-scanning"
       ]
     },
     {
       "name": "Vulnerability Report Writer",
       "slug": "vulnerability-report-writer",
-      "description": "Turns a short vulnerability description into a professional, structured penetration testing finding.",
+      "description": "Turns a short vulnerability description into a professional, structured penetration testing finding — with severity honesty and FP filters.",
       "category": "Reporting",
       "topic": "reporting",
       "path": "skills/reporting/vulnerability-report-writer.md",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "tags": [
         "reporting",
         "pentest",
         "finding",
-        "severity"
+        "severity",
+        "triage"
       ],
-      "date": "2026-08-12",
+      "date": "2026-11-26",
       "related": [
+        "finding-triage",
         "web-pentesting",
         "appsec"
       ]
@@ -208,89 +253,99 @@
     {
       "name": "API Security Testing",
       "slug": "api-security-testing",
-      "description": "Practical methodology for finding bugs in web APIs — docs discovery, parameter fuzzing, mass assignment, and server-side parameter pollution.",
+      "description": "Practical methodology for finding bugs in web APIs — docs discovery, parameter fuzzing, mass assignment, rate-limit proofs, and server-side parameter pollution.",
       "category": "Security",
       "topic": "web",
       "path": "skills/web/api-security-testing.md",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "tags": [
         "api",
         "appsec",
         "testing",
         "rest",
-        "owasp"
+        "owasp",
+        "validation"
       ],
-      "date": "2026-08-20",
+      "date": "2026-11-26",
       "related": [
         "web-pentesting",
         "web-exploitation-reference",
+        "finding-triage",
         "secure-code-review"
       ]
     },
     {
       "name": "Bug Bounty Recon Playbook",
       "slug": "bug-bounty-recon",
-      "description": "Automated recon workflow for bug bounty targets — subdomain discovery, live probing, and historic URL harvesting.",
+      "description": "Automated recon workflow for bug bounty targets — subdomain discovery, live probing, historic URL harvesting, and FP-safe host validation.",
       "category": "Security",
       "topic": "web",
       "path": "skills/web/bug-bounty-recon.md",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "tags": [
         "recon",
         "bug-bounty",
         "subdomains",
         "osint",
-        "enumeration"
+        "enumeration",
+        "validation"
       ],
-      "date": "2026-08-20",
+      "date": "2026-11-26",
       "related": [
         "web-pentesting",
         "api-security-testing",
-        "web-exploitation-reference"
+        "web-exploitation-reference",
+        "finding-triage"
       ]
     },
     {
       "name": "Web Exploitation Reference",
       "slug": "web-exploitation-reference",
-      "description": "Quick-reference cheatsheets for web bugs — directory traversal payloads, reverse shells, and CORS exploitation patterns.",
+      "description": "Quick-reference cheatsheets for web bugs — directory traversal payloads, reverse shells, and CORS exploitation patterns — with a mandatory FP gate before reporting.",
       "category": "Security",
       "topic": "web",
       "path": "skills/web/web-exploitation-reference.md",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "tags": [
         "web",
         "exploitation",
         "traversal",
         "cors",
         "reverse-shell",
-        "cheatsheet"
+        "cheatsheet",
+        "triage"
       ],
-      "date": "2026-08-20",
+      "date": "2026-11-26",
       "related": [
         "web-pentesting",
         "api-security-testing",
         "bug-bounty-recon",
-        "secure-code-review"
+        "secure-code-review",
+        "finding-triage"
       ]
     },
     {
       "name": "Web Application Pentesting",
       "slug": "web-pentesting",
-      "description": "Hands-on web pentesting workflow with evidence capture.",
+      "description": "Hands-on web pentesting workflow with evidence capture and a hard false-positive gate before anything is filed.",
       "category": "Security",
       "topic": "web",
       "path": "skills/web/web-pentesting.md",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "tags": [
         "web",
         "pentest",
         "owasp",
-        "burp"
+        "burp",
+        "validation",
+        "triage"
       ],
-      "date": "2026-06-25",
+      "date": "2026-11-26",
       "related": [
         "appsec",
-        "android-pentesting"
+        "finding-triage",
+        "api-security-testing",
+        "bug-bounty-recon"
       ]
     },
     {

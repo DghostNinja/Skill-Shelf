@@ -1,18 +1,23 @@
 ---
 name: SAST & CI Security Scanning
 slug: sast-ci-scanning
-description: Build a CI security pipeline — Semgrep (incl. custom taint rules), Gitleaks, Trivy, and Checkov, with severity mapping and reports.
+description: Build a CI security pipeline — Semgrep (incl. custom taint rules), Gitleaks, Trivy, and Checkov — with severity mapping, triage, and reports.
 category: Security
-version: 1.0.0
-date: 2026-08-20
-tags: [ci, sast, semgrep, gitleaks, trivy, checkov, devsecops]
-related: [secure-code-review, bug-bounty-recon]
+version: 1.1.0
+date: 2026-11-26
+tags: [ci, sast, semgrep, gitleaks, trivy, checkov, devsecops, triage]
+related: [secure-code-review, bug-bounty-recon, finding-triage]
 ---
 # SAST & CI Security Scanning
 
 A reference for wiring automated security scanning into CI so vulnerabilities and secrets
 are caught before merge. Built from a real `security-scan.yml` pipeline plus custom Semgrep
 rules. Apply to your own repos and projects.
+
+**Scanner output is leads, not truth.** Human (or agent) triage must verify each
+High/Critical hit before it becomes a ticket or report finding — same
+`finding-triage` gate as manual tests. State **impact** and **severity** from
+the confirmed path, not the tool's label alone.
 
 ---
 
@@ -142,13 +147,23 @@ separate argument lists (never string-interpolated shell) plus a strict allowlis
 
 ---
 
-## 5. Severity Mapping & Build Policy
+## 5. Severity Mapping, Triage & Build Policy
 
-- `CRITICAL` / `HIGH` -> fail the build (or merge-blocking check).
+Tool severity is a **starting label**. Before blocking a merge or filing a
+finding, an agent must:
+
+1. Confirm the hit is reachable / a real secret (not a test fixture, sample, or
+   dead code path) — `finding-triage` gate.
+2. Write **impact** (what breaks if true) and **final severity** from that impact.
+3. If FP → allowlist with a comment + reason (never silent drop of real issues);
+   if TP → block per policy below with impact stated in the PR comment.
+
+- `CRITICAL` / `HIGH` (confirmed) -> fail the build (or merge-blocking check).
 - `MEDIUM` -> surface as PR comments / warnings; track in an issue.
 - `LOW` / informational -> dedupe and aggregate into the periodic report.
+- **Unverified tool hits** -> do not promote to "confirmed" in audit reports.
 
-Policy decision table:
+Policy decision table (applies after triage):
 
 | Severity | SAST finding | Secret | Container vuln | IaC misconfig |
 |----------|-------------|--------|----------------|---------------|
@@ -161,19 +176,22 @@ Policy decision table:
 
 ## 6. Secrets Baseline (Gitleaks)
 
-- **Block on any finding** — one leaked key can be catastrophic.
+- **Block on any finding** after a quick confirm it is not a known test fixture —
+  one leaked key can be catastrophic, but `password123` in a sample app and a live
+  prod token are not the same ticket text (state which you have).
 - Scan full git history, not just the working tree, so old commits are covered.
 - Extend the default regex list with your own service patterns.
-- On any hit: **rotate the secret**, remove it from history, then add it to the allowlist
-  only if it is a known test fixture.
+- On any hit: **rotate the secret** if live, remove it from history, then add it to the allowlist
+  only if it is a known test fixture — record the reason (`finding-triage`).
 
 ---
 
 ## 7. Report & Action
 
 - Emit a single machine-readable report artifact (JSON/SARIF) per run for audits.
-- Open issues or comment on the PR with **file, line, rule, and a suggested fix**.
+- Open issues or comment on the PR with **file, line, rule, impact, final severity, and a suggested fix**.
 - Track findings-to-close so the same bug cannot silently reappear.
+- Keep a short **false-positive log** (rule + path + why dropped) so agents do not re-litigate the same noise.
 
 ---
 

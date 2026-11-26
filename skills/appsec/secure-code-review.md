@@ -1,18 +1,22 @@
 ---
 name: Secure Code Review
 slug: secure-code-review
-description: Remediation-focused review patterns for Python web apps — SQLi, path traversal, RCE, XXE, and XSS with concrete fixes.
+description: Remediation-focused review patterns for Python web apps — SQLi, path traversal, RCE, XXE, and XSS with concrete fixes and FP verification.
 category: Security
-version: 1.0.0
-date: 2026-08-20
-tags: [code-review, sast, remediation, python, owasp]
-related: [sast-ci-scanning, web-pentesting, api-security-testing]
+version: 1.1.0
+date: 2026-11-26
+tags: [code-review, sast, remediation, python, owasp, triage]
+related: [sast-ci-scanning, web-pentesting, api-security-testing, finding-triage]
 ---
 # Secure Code Review
 
 Remediation-focused patterns for reviewing Python (and similar) web application code.
 When a review finds a vulnerability, apply the matching fix below. These mirror the same
 bugs attackers hunt (see the web-exploitation-reference skill).
+
+**Code patterns are not findings.** Before reporting, verify the dataflow is
+reachable and exploitable (`finding-triage`), then state **impact** and
+**severity** from the traced path — not from the presence of a dangerous API.
 
 ---
 
@@ -147,7 +151,12 @@ API_KEY = os.environ["API_KEY"]
 1. Trace every input from **entry point to sink** (DB, filesystem, shell, HTTP fetch, HTML).
 2. For each sink, identify the class of bug and apply the matching pattern above.
 3. Confirm the fix with the same input that triggered the bug.
-4. Report as **root cause -> impact -> exploit -> fix** with a repro.
+4. **Triage gate** (`finding-triage`): reachable? exploitable as written? mitigated
+   elsewhere (encoding, ORM, allowlist, authz)? Would a triager accept it?
+5. If it fails → dropped / do-not-refile with one line. If it passes →
+   report as **root cause -> impact -> exploit -> fix** with a repro, **severity**
+   from demonstrated impact, and any mitigations you already checked.
 
 Automate the first pass with the semgrep rules in the **sast-ci-scanning** skill so human
-review focuses on logic bugs and business logic.
+review focuses on logic bugs and business logic — then run those hits through the
+same gate before they become findings.

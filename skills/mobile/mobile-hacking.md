@@ -1,12 +1,12 @@
 ---
 name: Mobile Hacking Reference (Android)
 slug: mobile-hacking
-description: Field-tested playbook for analyzing and attacking Android apps, from recon to reporting.
+description: Field-tested playbook for analyzing and attacking Android apps, from recon to reporting, with FP verification before findings are filed.
 category: Security
-version: 1.0.0
-date: 2026-08-18
-tags: [android, mobile, reverse-engineering, pentest, frida]
-related: [android-pentesting, flutter-mobile-static-analysis, vulnerability-report-writer]
+version: 1.1.0
+date: 2026-11-26
+tags: [android, mobile, reverse-engineering, pentest, frida, triage]
+related: [android-pentesting, flutter-mobile-static-analysis, vulnerability-report-writer, finding-triage]
 ---
 # Mobile Hacking Skills Reference (Android)
 
@@ -16,11 +16,21 @@ appsec task arrives.
 
 ---
 
-## 0. Ethos & Scope
+## 0. Ethos, Scope & Finding Gate
 
 - This is for **authorized testing only**: your own apps, lab CTFs, or engagements with permission.
 - Every technique below is reversible — attackers use it, defenders enumerate it to fix. Frame findings as fixes, not just exploits.
 - Goal: identify **root cause -> impact -> exploit** and deliver a **repro + fix** per finding.
+- **Mandatory gate** (`finding-triage`) before any report line:
+  1. By design or a bug?
+  2. What does the attacker **actually** get?
+  3. Still real after mitigations / server-side checks?
+  4. Would a triager accept it without arguing?
+  5. Minimal re-runnable evidence?
+  - Fail → log under **dropped — do not re-file** with the reason.
+- **Always state impact + severity** from the proof you have, not the worst theory.
+  Client-only checks (root, pinning) with no server consequence → Low/Info or drop;
+  secrets in the APK that call production APIs → High/Critical by asset.
 
 ---
 
@@ -33,10 +43,11 @@ Always run in this order. Each stage feeds the next and de-risks the later ones.
 2. STATIC ANALYSIS (read everything without running)
 3. DYNAMIC ANALYSIS (run it, poke it, trace it)
 4. NETWORK INTERCEPTION (watch/redirect traffic)
-5. EXPLOITATION → REPORT
+5. EXPLOITATION → TRIAGE GATE → REPORT
 ```
 
 Skip-ahead only when you have a strong lead; otherwise the pipeline prevents blind alleys.
+**Stage 5 is not optional:** verify each hit, then write impact + severity.
 
 ---
 
@@ -300,12 +311,16 @@ Marker snippets:
 
 ## 6. Reporting Template (per finding)
 
+**Only after the §0 gate.** Every filed finding includes verified impact and severity.
+
 ```
 ## [Severity] Title
 - LOCATION      : file:line / component / endpoint
 - TYPE          : OWASP/MASVS category
 - ROOT CAUSE    : why it exists (one sentence)
 - IMPACT        : what an attacker gets (credential leak, MITM, tamper, RCE...)
+- VERIFY        : proof the sink works (command, response, Frida log) + mitigations checked
+- SEVERITY      : Critical/High/Medium/Low/Info from demonstrated impact only
 - REPRODUCE     : exact commands/steps (someone must be able to re-run it)
 - EVIDENCE      : output, screenshots, dumps
 - FIX           : concrete remediation + verification
@@ -313,6 +328,8 @@ Marker snippets:
 
 `Severity` scale: Critical (RCE/seed data/credential theft) → High (MITM/tamper) →
 Medium (data exposure/over-privilege) → Low (hygiene/EOL libs) → Info.
+Drop anything that fails the gate; keep a **dropped — do not re-file** table
+alongside the findings.
 
 ---
 
@@ -365,4 +382,5 @@ frida -U -f <pkg> -l hook.js    # objection android sslpinning disable / android
 - **Log everything, correlate everything.** A leaked log value + a header = a flag.
 - **Read the manifest before the code.** It's the attack-surface map; most wins start there.
 - **Verify re-runnable reproduces.** A finding without a repro is a rumor.
+- **Gate before you brag.** String matches and manifest flags are leads — prove impact, then set severity (`finding-triage`).
 - **Fix-first framing**: every exploitation step has a corresponding hardening step — deliver both.
