@@ -24,7 +24,7 @@ Deliver these files next to each other:
 | `NAME.html` | The presentable deck | Open in a browser, arrow keys + buttons navigate, quizzes clickable, Ctrl+P prints a clean PDF. **Never contain presenter prep text.** |
 | `make_pptx.py` | Generator script | python-pptx, 16:9 (13.333 x 7.5 in). Run it whenever deck content changes. |
 | `NAME.pptx` | Generated PowerPoint | Same slides as the HTML. Quizzes are static: correct answer highlighted. |
-| `presenter-prep.html` (optional) | Presenter-only prep | Run-of-show, per-slide "Say" scripts, demo steps. **Never send this to the audience.** |
+| `presenter-prep.html` (optional) | Presenter-only prep | Run-of-show, per-slide "Say" scripts, demo steps. Same palette, type, and components as the deck. **Never send this to the audience.** |
 
 A self-contained starter lives in this skill folder:
 
@@ -32,7 +32,22 @@ A self-contained starter lives in this skill folder:
 - `make_pptx_template.py`  the PPTX generator to copy and fill in
 
 Copy both into the working folder, rename, and extend. Do not invent a parallel
-design system; keep the dark theme, cards, chips, quizzes, and footer.
+design system. The deck defines the palette and type; `presenter-prep.html` must
+reuse the deck's exact CSS variables, fonts, and components so the two files
+look like one product.
+
+## Presenter prep styling
+
+The presenter file is a companion to the deck, not a different design. Open the
+deck, copy its `:root` variables, and reuse the same body background, serif
+headings, mono labels, card borders, and code block. A presenter should be able
+to flip between the two files without seeing a color or font change.
+
+- Reuse the deck's exact color tokens. Do not introduce new accent colors.
+- Reuse the deck's heading font and mono label font.
+- Match card radius, border weight, and spacing.
+- Keep code blocks on the deck's code background.
+- Use the deck's accent colors at low emphasis for note and warning panels.
 
 ## Tone rules (the "human readable" part)
 
@@ -69,6 +84,9 @@ These are hard rules, not style hints:
 5. For each quiz in the PPTX, mark the correct option green and show a
    "Correct: ..." note (function `quiz()` in the template already does this).
 6. Run the verification checklist below. Fix, regenerate, re-verify.
+7. Build `presenter-prep.html` from the deck's `<style>` block. Copy the
+   `:root` tokens and the card, table, code, note, and warning styles. Keep the
+   same fonts and colors. Do not restyle it as a separate dark document.
 
 ## Verification checklist
 
@@ -97,8 +115,8 @@ and never let presenter prep text leak into the deck file.
 
 The working reference is the "AI Coding Agents" class deck. Copy its tone and
 structure for anything new: plain copy, an analogy anchor per section, quizzes
-every few slides, Q&A breathers, and a separate `presenter-prep.html` that the
-presenter never shows.
+every few slides, Q&A breathers, and a separate `presenter-prep.html` that
+copies the deck theme and that the presenter never shows.
 
 ## Don'ts
 
