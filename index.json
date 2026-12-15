@@ -26,6 +26,38 @@
       ]
     },
     {
+      "name": "Encrypted Traffic & Key Recovery",
+      "slug": "encrypted-traffic-key-recovery",
+      "description": "Authorized playbook for finding encryption keys and decrypting encrypted mobile, web or API request and response bodies, with proof and false-positive gates.",
+      "category": "Security",
+      "topic": "appsec",
+      "path": "skills/appsec/encrypted-traffic-key-recovery.md",
+      "version": "1.0.0",
+      "tags": [
+        "crypto",
+        "encryption",
+        "decryption",
+        "mobile",
+        "web",
+        "api",
+        "keys",
+        "xor",
+        "aes",
+        "gcm",
+        "reverse-engineering",
+        "triage"
+      ],
+      "date": "2026-12-15",
+      "related": [
+        "mobile-hacking",
+        "android-pentesting",
+        "flutter-mobile-static-analysis",
+        "api-security-testing",
+        "web-exploitation-reference",
+        "finding-triage"
+      ]
+    },
+    {
       "name": "SAST & CI Security Scanning",
       "slug": "sast-ci-scanning",
       "description": "Build a CI security pipeline — Semgrep (incl. custom taint rules), Gitleaks, Trivy, and Checkov — with severity mapping, triage, and reports.",
@@ -210,17 +242,18 @@
     {
       "name": "Vulnerability Report Writer",
       "slug": "vulnerability-report-writer",
-      "description": "Turns a short vulnerability description into a professional, structured penetration testing finding — with severity honesty and FP filters.",
+      "description": "Turns a short vulnerability description into a professional pentest finding — severity honesty, FP filters, and a tight OWASP-tagged narrative format.",
       "category": "Reporting",
       "topic": "reporting",
       "path": "skills/reporting/vulnerability-report-writer.md",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "tags": [
         "reporting",
         "pentest",
         "finding",
         "severity",
-        "triage"
+        "triage",
+        "owasp"
       ],
       "date": "2026-11-26",
       "related": [

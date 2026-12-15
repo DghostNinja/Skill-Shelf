@@ -5,6 +5,7 @@
 ## Skills
 
 - [Application Security Review](skills/appsec/appsec.md): Structured review of web applications for security flaws with a hard false-positive gate and evidence standards.
+- [Encrypted Traffic & Key Recovery](skills/appsec/encrypted-traffic-key-recovery.md): Authorized playbook for finding encryption keys and decrypting encrypted mobile, web or API request and response bodies, with proof and false-positive gates.
 - [SAST & CI Security Scanning](skills/appsec/sast-ci-scanning.md): Build a CI security pipeline — Semgrep (incl. custom taint rules), Gitleaks, Trivy, and Checkov — with severity mapping, triage, and reports.
 - [Secure Code Review](skills/appsec/secure-code-review.md): Remediation-focused review patterns for Python web apps — SQLi, path traversal, RCE, XXE, and XSS with concrete fixes and FP verification.
 - [Windows Games in Bottles](skills/gaming/windows-games-in-bottles.md): Noob-proof process for installing and running old Windows games (retail discs/ISOs) in Flatpak Bottles on Linux, with a worked GTA San Andreas v1.0 example.
@@ -13,7 +14,7 @@
 - [Flutter Mobile Static Analysis](skills/mobile/flutter-mobile-static-analysis.md): Authorized, evidence-first static analysis of Flutter/Dart mobile apps using Blutter decompilation — with impact/severity verification before any finding is filed.
 - [Mobile Hacking Reference (Android)](skills/mobile/mobile-hacking.md): Field-tested playbook for analyzing and attacking Android apps, from recon to reporting, with FP verification before findings are filed.
 - [Finding Triage & False-Positive Gate](skills/reporting/finding-triage.md): Mandatory gate for every bug-bounty and security skill — verify impact, set severity honestly, log what you dropped.
-- [Vulnerability Report Writer](skills/reporting/vulnerability-report-writer.md): Turns a short vulnerability description into a professional, structured penetration testing finding — with severity honesty and FP filters.
+- [Vulnerability Report Writer](skills/reporting/vulnerability-report-writer.md): Turns a short vulnerability description into a professional pentest finding — severity honesty, FP filters, and a tight OWASP-tagged narrative format.
 - [Slide Maker](skills/slides/slide-maker.md): Makes human-readable, plain-tone slide decks as both an interactive HTML file and a matching 16:9 PPTX generated with python-pptx. Quizzes are interactive in the HTML and static (correct answer highlighted) in the PPTX. Presenter prep stays out of the deck.
 - [API Security Testing](skills/web/api-security-testing.md): Practical methodology for finding bugs in web APIs — docs discovery, parameter fuzzing, mass assignment, rate-limit proofs, and server-side parameter pollution.
 - [Bug Bounty Recon Playbook](skills/web/bug-bounty-recon.md): Automated recon workflow for bug bounty targets — subdomain discovery, live probing, historic URL harvesting, and FP-safe host validation.
