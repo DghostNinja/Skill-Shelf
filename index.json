@@ -171,16 +171,18 @@
       "category": "Security",
       "topic": "mobile",
       "path": "skills/mobile/flutter-mobile-static-analysis.md",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "tags": [
         "flutter",
         "dart",
         "mobile",
         "static-analysis",
         "reverse-engineering",
-        "triage"
+        "triage",
+        "dependency-confusion",
+        "supply-chain"
       ],
-      "date": "2026-11-26",
+      "date": "2026-12-17",
       "related": [
         "mobile-hacking",
         "android-pentesting",
@@ -194,16 +196,17 @@
       "category": "Security",
       "topic": "mobile",
       "path": "skills/mobile/mobile-hacking.md",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "tags": [
         "android",
         "mobile",
         "reverse-engineering",
         "pentest",
         "frida",
-        "triage"
+        "triage",
+        "supply-chain"
       ],
-      "date": "2026-11-26",
+      "date": "2026-12-17",
       "related": [
         "android-pentesting",
         "flutter-mobile-static-analysis",
