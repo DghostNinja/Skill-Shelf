@@ -3,9 +3,9 @@ name: Flutter Mobile Static Analysis
 slug: flutter-mobile-static-analysis
 description: Authorized, evidence-first static analysis of Flutter/Dart mobile apps using Blutter decompilation — with impact/severity verification before any finding is filed.
 category: Security
-version: 1.1.0
-date: 2026-11-26
-tags: [flutter, dart, mobile, static-analysis, reverse-engineering, triage]
+version: 1.2.0
+date: 2026-12-17
+tags: [flutter, dart, mobile, static-analysis, reverse-engineering, triage, dependency-confusion, supply-chain]
 related: [mobile-hacking, android-pentesting, finding-triage]
 ---
 # Flutter Mobile Static Analysis
@@ -38,6 +38,20 @@ Also capture at intake, if known: the app's name/package ID, and whether the tes
 ## Step 1: Build the map
 
 Package/feature inventory, then a keyword sweep across the review categories in `flutter-mobile-static-analysis-references/universal-review-checklist.md`. Resist the urge to chase the first scary-looking string before you have this map — several of the best findings in a real engagement surface from *patterns* across the map (e.g. a class that mirrors a real service but is named `Fake*`), not from any single string. See `flutter-mobile-static-analysis-references/artifact-triage.md` for what `pp.txt`/`objs.txt` can and can't tell you versus the `asm/` directory, and how to build this map efficiently with direct shell access.
+
+### Supply-chain recon: private Flutter dependency identities
+
+A production Flutter APK can expose private pub package names even when `pubspec.yaml` is absent. Run this as a separate static recon pass; a recovered name is a lead, not a vulnerability.
+
+- Inventory the base APK and every App Bundle split for `classes*.dex`, `lib/*/libapp.so`, `lib/*/libflutter.so` and `assets/flutter_assets/`.
+- Android plugin names: decompile every DEX with JADX (do not stop at `classes.dex`) and search `GeneratedPluginRegistrant` and `Error registering plugin`. A registrant binding the logical name to a concrete class is strong attribution.
+- Pure-Dart names: run Blutter on a matching `libapp.so` and `libflutter.so` pair and extract `package:<name>/` URIs from the output. Exclude the application-root package containing `main.dart`. Blutter failure only means that source is unavailable.
+- Rank evidence: registrant or AOT URI > shipped package resource or Pigeon identifier > license notice, raw string or generic label. Common false positives include stale notices, build-only tooling and unrelated public packages.
+- Check pub.dev read-only with `curl -sS -o /dev/null -w '%{http_code}\n' https://pub.dev/api/packages/<name>` and record the timestamp. HTTP 404 means no public package at that moment, not that the name can be claimed; HTTP 200 means a package exists, not that it belongs to the target.
+- Never publish or claim a package, and never run Gradle, Dart hooks or IDE project sync on a developer workstation, without explicit written authorization and a harmless marker plan. This skill is for authorized static review; keep activation tests out unless separately scoped.
+- Keep identity (APK plus registry), resolution (`pubspec.lock` and `.dart_tool/package_config.json`, not recoverable from the APK) and activation (Gradle configuration from `android/build.gradle`, Dart 3.10+ `hook/build.dart`, `build_runner` from `build.yaml`, legacy Analysis Server plugin, runtime plugin registration) separate. Report impact only from confirmed activation.
+
+Full commands, evidence chain, rate-limit rules, activation boundaries and remediation: `flutter-mobile-static-analysis-references/dependency-confusion-recon.md`.
 
 ## Step 2: Confirm the build/flavor early
 
@@ -101,6 +115,7 @@ See `flutter-mobile-static-analysis-references/report-template.md`: a findings s
 
 - `flutter-mobile-static-analysis-references/getting-blutter-output.md` — What to do at intake if the tester doesn't yet have a Blutter output_dir.
 - `flutter-mobile-static-analysis-references/artifact-triage.md` — What Blutter output looks like, how to inventory it, and the difference between what `pp.txt`/`objs.txt` can and can't tell you versus the `asm/` directory.
+- `flutter-mobile-static-analysis-references/dependency-confusion-recon.md` — APK to pub.dev dependency-confusion recon: JADX plugin identities, Blutter package URIs, namespace checks, resolution versus activation boundaries, authorization rules and prevention.
 - `flutter-mobile-static-analysis-references/universal-review-checklist.md` — The app-agnostic, MASVS-aligned review checklist. The core of this skill.
 - `flutter-mobile-static-analysis-references/asm-tracing-technique.md` — ARM64 Dart AOT calling-convention and object-layout cheat sheet, with a worked register-tracing example.
 - `flutter-mobile-static-analysis-references/false-positive-patterns.md` — The recurring things that look like findings in this kind of analysis but usually aren't, and how to actually rule them out.

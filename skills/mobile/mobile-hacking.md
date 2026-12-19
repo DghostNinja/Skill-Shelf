@@ -3,9 +3,9 @@ name: Mobile Hacking Reference (Android)
 slug: mobile-hacking
 description: Field-tested playbook for analyzing and attacking Android apps, from recon to reporting, with FP verification before findings are filed.
 category: Security
-version: 1.1.0
-date: 2026-11-26
-tags: [android, mobile, reverse-engineering, pentest, frida, triage]
+version: 1.2.0
+date: 2026-12-17
+tags: [android, mobile, reverse-engineering, pentest, frida, triage, supply-chain]
 related: [android-pentesting, flutter-mobile-static-analysis, vulnerability-report-writer, finding-triage]
 ---
 # Mobile Hacking Skills Reference (Android)
@@ -212,7 +212,8 @@ openssl pkcs7 -inform DER -in META-INF/CERT.RSA -print_certs -noout -text | grep
 ### 4.13 Outdated Libraries / Supply Chain
 - **Identify**: version markers in smali, `META-INF/*.version`, gradle metadata.
 - **Assess**: EOL branches + active CVEs in the *security-critical* stack (OkHttp/TLS, WebView, crypto providers).
-- **Fix**: upgrade, automate dependency scanning (Dependency-Check / gradle `dependencyUpdates`).
+- **Flutter dependency confusion**: production Flutter APKs can leak private pub.dev package identities without `pubspec.yaml`. Decompile every `classes*.dex` with JADX and search `GeneratedPluginRegistrant` / `Error registering plugin` for Android plugin names; run Blutter on matching `libapp.so` and `libflutter.so` and extract `package:<name>/` URIs for pure-Dart packages; inventory `assets/flutter_assets/packages/<name>/` and Pigeon references as weaker leads. Treat application-root packages, stale license notices and generic labels as false positives. Check names read-only with `curl -sS -o /dev/null -w '%{http_code}\n' https://pub.dev/api/packages/<name>` and record the time; 404 only means no public package now, 200 does not prove ownership. Never publish or claim a package, and never run Gradle, hooks or IDE project sync on a developer workstation, without explicit written authorization and a harmless marker plan. Keep identity (APK plus registry), resolution (`pubspec.lock`, `.dart_tool/package_config.json`, not recoverable from the APK) and activation (Gradle configuration from `android/build.gradle`, Dart 3.10+ `hook/build.dart`, `build_runner` from `build.yaml`, legacy Analysis Server plugin, runtime plugin registration) separate; score from confirmed activation. Full playbook: `flutter-mobile-static-analysis-references/dependency-confusion-recon.md`.
+- **Fix**: upgrade, automate dependency scanning (Dependency-Check / gradle `dependencyUpdates`), pin private packages to explicit hosted, git, workspace or local sources, and reject unexpected public hosted origins for internal identities.
 
 ---
 
